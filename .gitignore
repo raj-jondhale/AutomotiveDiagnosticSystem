@@ -1,0 +1,17 @@
+
+# CMake build files
+build/
+cmake-build-*/
+
+# Compiled files
+*.exe
+*.o
+*.obj
+*.dll
+*.lib
+
+# VS Code local settings
+.vscode/
+
+# Logs
+*.log
