@@ -13,6 +13,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_executable(AutomotiveDiagnosticSystem
     src/main.cpp
     src/Vehicle.cpp
+    src/VehicleManager.cpp
 )
 
 target_include_directories(AutomotiveDiagnosticSystem

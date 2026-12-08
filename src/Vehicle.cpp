@@ -35,6 +35,11 @@ bool Vehicle::getStatus() const
     return isActive;
 }
 
+void Vehicle::deactiveVehicle()
+{
+    isActive = false;
+}
+
 void Vehicle::displayVehicleInfo() const
 {
     std::cout << "\n===== Vehicle Information =====\n";
@@ -61,6 +66,9 @@ void Vehicle::displayVehicleInfo() const
     case VehicleType::Truck:
         std::cout << "Truck";
         break;
+
+    case VehicleType::Electric:
+        std::cout << "Electric";
     }
 
     std::cout << "\n";

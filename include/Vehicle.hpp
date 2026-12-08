@@ -8,7 +8,8 @@ enum class VehicleType
     Sedan,
     SUV,
     Hatchback,
-    Truck
+    Truck,
+    Electric
 };
 
 class Vehicle
@@ -32,6 +33,8 @@ public:
     VehicleType getVehiceleType() const;
 
     bool getStatus() const;
+
+    void deactiveVehicle();
 
     void displayVehicleInfo() const;
 };
