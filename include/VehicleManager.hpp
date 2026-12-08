@@ -17,6 +17,20 @@ class VehicleManager{
     Vehicle* findVehicleById(int id);
 
     std::size_t getVehicleCount() const;
+
+    void sortVehiclesByYear() ;
+
+    void sortVehiclesById() ;
+
+    void displayVehiclesSortedByYear() const;
+
+    void displaySUVs() const;
+
+    std::size_t countSUVs() const;
+
+    bool allVehiclesAreActive() const;
+
+    bool hasSuv() const;
 };
 
 #endif // VEHICLEMANAGER_HPP

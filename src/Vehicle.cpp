@@ -20,7 +20,7 @@ std::string Vehicle::getModel() const
     return model;
 }
 
-int Vehicle::getManufacutreYear() const
+int Vehicle::getManufactureYear() const
 {
     return manufacturYear;
 }

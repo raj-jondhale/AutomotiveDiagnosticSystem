@@ -28,13 +28,13 @@ public:
 
     std::string getModel() const;
 
-    int getManufacutreYear() const;
+    int getManufactureYear() const;
 
     VehicleType getVehiceleType() const;
 
     bool getStatus() const;
 
-    void deactiveVehicle();
+    void deactiveVehicle() ;
 
     void displayVehicleInfo() const;
 };
