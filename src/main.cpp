@@ -4,33 +4,25 @@
 
 int main()
 {
-    Vehicle vehicle1{
-        101,
-        "Tata Nexon",
-        2024,
-        VehicleType::SUV};
-
-    Vehicle vehicle2{
-        102,
-        "Mahindra XUV400",
-        2025,
-        VehicleType::Electric};
-
-    Vehicle vehicle3{
-        103,
-        "Hyundai i20",
-        2023,
-        VehicleType::Hatchback};
-
     // Create VehicleManager object
     VehicleManager manager;
 
     // Register vehicles
-    manager.addVehicle(vehicle1);
-    manager.addVehicle(vehicle2);
-    manager.addVehicle(vehicle3);
+    manager.addVehicle(std::make_unique<Vehicle>(101,
+                                                 "Tata Nexon",
+                                                 2024,
+                                                 VehicleType::SUV));
+    manager.addVehicle(std::make_unique<Vehicle>(102,
+                                                 "Mahindra XUV400",
+                                                 2025,
+                                                 VehicleType::Electric));
+    manager.addVehicle(std::make_unique<Vehicle>(103,
+                                                 "Hyundai i20",
+                                                 2023,
+                                                 VehicleType::Hatchback));
 
     // Display registered vehicles
+    std::cout<<"\n--- All vehicles ---\n";
     manager.displayAllVehicles();
 
     // Display total count
@@ -39,7 +31,7 @@ int main()
               << "\n";
 
     // Search vehicle
-
+    std::cout<<"\n--- Search Vehicle ---\n";
     int searchID = 102;
 
     Vehicle *foundVehicle = manager.findVehicleById(searchID);
@@ -58,13 +50,14 @@ int main()
         return 0;
     }
 
-    // Display all registered vehicles
-    manager.displayAllVehicles();
+    // // Display all registered vehicles
+    // manager.displayAllVehicles();
 
     // Sort by manufacturing year
     manager.sortVehiclesByYear();
 
     // Display sorted vehicles
+    std::cout<<"\n--- Sort by manufacutre year ---\n";
     manager.displayVehiclesSortedByYear();
 
     // Display only SUVs

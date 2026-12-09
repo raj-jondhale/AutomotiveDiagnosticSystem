@@ -2,15 +2,17 @@
 #define VEHICLEMANAGER_HPP
 
 #include <vector>
+#include <memory>
+#include <cstddef>
 
 #include "Vehicle.hpp"
 
 class VehicleManager{
     private:
-    std::vector<Vehicle>vehicles;
+    std::vector<std::unique_ptr<Vehicle>>vehicles;
 
     public:
-    void addVehicle(const Vehicle& vehicle);
+    void addVehicle(std::unique_ptr<Vehicle> vehicle);
 
     void displayAllVehicles()const;
 

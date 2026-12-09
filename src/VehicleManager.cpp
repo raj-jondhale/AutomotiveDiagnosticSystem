@@ -5,9 +5,11 @@
 #include <iterator>
 
 //add a vehicle
-void VehicleManager::addVehicle(const Vehicle &vehicle)
+void VehicleManager::addVehicle(std::unique_ptr<Vehicle> vehicle)
 {
-    vehicles.push_back(vehicle);
+    if(vehicle !=nullptr){
+        vehicles.push_back(std::move(vehicle));
+    }
 }
 
 //Display all vehicles
@@ -20,7 +22,7 @@ void VehicleManager::displayAllVehicles() const
     std::cout<<"\n===== Registered Vehicles =====\n";
 
     for (const auto& vehicle:vehicles){
-        vehicle.displayVehicleInfo();
+        vehicle->displayVehicleInfo();
     }
 }
 //Find Vehicle by ID
@@ -29,13 +31,13 @@ Vehicle *VehicleManager::findVehicleById(int id)
     auto it=std::find_if(
         vehicles.begin(),
         vehicles.end(),
-        [id](const Vehicle& vehicle){
-            return vehicle.getVehicleId()==id;
+        [id](const std::unique_ptr<Vehicle> & vehicle){
+            return vehicle->getVehicleId()==id;
         }
     );
 
     if(it!=vehicles.end()){
-        return &(*it);
+        return it->get();
     }
 
     return nullptr;
@@ -54,8 +56,8 @@ void VehicleManager::sortVehiclesByYear()
     std::sort(
         vehicles.begin(),
         vehicles.end(),
-        [](const Vehicle& lhs,const Vehicle& rhs){
-            return lhs.getManufactureYear() < rhs.getManufactureYear();
+        [](const std::unique_ptr<Vehicle>& lhs,const std::unique_ptr<Vehicle>& rhs){
+            return lhs->getManufactureYear() < rhs->getManufactureYear();
         }
     );
 }
@@ -66,8 +68,8 @@ void VehicleManager::sortVehiclesById()
     std::sort(
         vehicles.begin(),
         vehicles.end(),
-        [](const Vehicle& lhs,const Vehicle& rhs){
-            return lhs.getVehicleId()<rhs.getVehicleId();
+        [](const std::unique_ptr<Vehicle>& lhs,const std::unique_ptr<Vehicle>& rhs){
+            return lhs->getVehicleId()<rhs->getVehicleId();
         }
     );
 }
@@ -79,30 +81,19 @@ void VehicleManager::displayVehiclesSortedByYear() const
 
     for (const auto& vehicle : vehicles)
     {
-        std::cout << vehicle.getModel()
+        std::cout << vehicle->getModel()
                   << " : "
-                  << vehicle.getManufactureYear()
+                  << vehicle->getManufactureYear()
                   << '\n';
     }
 }
 
 void VehicleManager::displaySUVs() const
 {
-    std::vector<Vehicle> suvVehicles;
-
-    std::copy_if(
-        vehicles.begin(),
-        vehicles.end(),
-        std::back_inserter(suvVehicles),
-        [](const Vehicle& vehicle){
-            return vehicle.getVehiceleType( )== VehicleType::SUV;
+    for(const auto& vehicle:vehicles){
+        if(vehicle->getVehiceleType()== VehicleType::SUV){
+            vehicle->displayVehicleInfo();
         }
-    );
-
-    std::cout<<"\n ===== SUV Vehicles ===== \n";
-
-    for(const auto& vehicle:suvVehicles){
-        vehicle.displayVehicleInfo();
     }
 }
 
@@ -111,8 +102,8 @@ std::size_t VehicleManager::countSUVs() const
     return std::count_if(
         vehicles.begin(),
         vehicles.end(),
-        [](const Vehicle& vehicle){
-            return vehicle.getVehiceleType() == VehicleType::SUV;
+        [](const std::unique_ptr<Vehicle> &vehicle){
+            return vehicle->getVehiceleType() == VehicleType::SUV;
         }
     );
 }
@@ -122,8 +113,8 @@ bool VehicleManager::allVehiclesAreActive() const
     return std::all_of(
         vehicles.begin(),
         vehicles.end(),
-        [](const Vehicle& vehicle){
-            return vehicle.getStatus();
+        [](const std::unique_ptr<Vehicle> &vehicle){
+            return vehicle->getStatus();
         }
     );
 }
@@ -133,8 +124,8 @@ bool VehicleManager::hasSuv() const
     return std::any_of(
         vehicles.begin(),
         vehicles.end(),
-        [](const Vehicle& vehicle){
-            return vehicle.getVehiceleType()== VehicleType::SUV;
+        [](const std::unique_ptr<Vehicle> &vehicle){
+            return vehicle->getVehiceleType()== VehicleType::SUV;
         }
     );
 }
