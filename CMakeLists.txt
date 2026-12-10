@@ -14,6 +14,8 @@ add_executable(AutomotiveDiagnosticSystem
     src/main.cpp
     src/Vehicle.cpp
     src/VehicleManager.cpp
+    src/DiagnosticLog.cpp
+    src/DiagnosticReport.cpp
 )
 
 target_include_directories(AutomotiveDiagnosticSystem
