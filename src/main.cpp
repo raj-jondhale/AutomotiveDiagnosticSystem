@@ -3,6 +3,7 @@
 #include "VehicleManager.hpp"
 #include "DiagnosticLog.hpp"
 #include "DiagnosticReport.hpp"
+#include "Sensor.hpp"
 
 int main()
 {
@@ -103,14 +104,22 @@ int main()
 
     // log3.display();
 
-    DiagnosticReport report(101,"Tata Nexon");
+    // DiagnosticReport report(101,"Tata Nexon");
 
-    report.addError("Engine Temperature high");
-    report.addError("Battery Voltage Low");
+    // report.addError("Engine Temperature high");
+    // report.addError("Battery Voltage Low");
 
-    DiagnosticReport reportCopy=report;
+    // DiagnosticReport reportCopy=report;
 
-    report.dispaly();
+    // report.dispaly();
+
+    Sensor <double> temperature(95.5);
+
+    Sensor<int> rpm(3000);
+
+    temperature.display();
+
+    rpm.display();
     
     return 0;
 }
